@@ -1,0 +1,21 @@
+{
+  "name": "verses-and-shadows",
+  "version": "1.0.0",
+  "description": "A PERN stack poetry journal — write, categorize, and showcase your verses",
+  "private": true,
+  "scripts": {
+    "install:all": "cd server && npm install && cd ../client && npm install",
+    "dev": "concurrently \"cd server && npm run dev\" \"cd client && npm run dev\"",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "start": "cd server && npm start",
+    "migrate": "cd server && npm run migrate",
+    "seed": "cd server && npm run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "author": "Tzvetomir Todorov",
+  "license": "MIT"
+}

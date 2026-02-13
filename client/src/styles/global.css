@@ -1,0 +1,255 @@
+/* ╔═══════════════════════════════════════════════════════════════╗
+   ║        VERSES & SHADOWS — Global Styles                      ║
+   ║        Dark theme = candlelight embers                       ║
+   ║        Light theme = warm parchment                          ║
+   ╚═══════════════════════════════════════════════════════════════╝ */
+
+/* ─── CSS Variables (Dark Theme — Default) ────────────────────── */
+:root,
+[data-theme="dark"] {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: rgba(18, 14, 10, 0.7);
+  --bg-elevated: rgba(25, 20, 14, 0.9);
+  --bg-glass: rgba(20, 15, 10, 0.85);
+
+  --text-primary: #e0d0b0;
+  --text-secondary: #9a8a70;
+  --text-muted: #5a4a30;
+  --text-accent: #d4a050;
+
+  --border-subtle: rgba(212, 160, 80, 0.08);
+  --border-default: rgba(212, 160, 80, 0.15);
+  --border-strong: rgba(212, 160, 80, 0.3);
+
+  --accent: #d4a050;
+  --accent-dark: #b8862a;
+  --accent-glow: rgba(212, 160, 80, 0.3);
+
+  --gradient-page: radial-gradient(ellipse at 20% 10%, #151008 0%, #0a0a0f 40%, #050508 100%);
+  --gradient-btn: linear-gradient(135deg, #d4a050, #b8862a);
+  --btn-text: #0a0a0f;
+
+  --danger: #c0392b;
+  --success: #27ae60;
+}
+
+/* ─── Light Theme ─────────────────────────────────────────────── */
+[data-theme="light"] {
+  --bg-primary: #f0e4cc;
+  --bg-secondary: rgba(255, 250, 238, 0.8);
+  --bg-elevated: rgba(255, 252, 245, 0.95);
+  --bg-glass: rgba(255, 250, 240, 0.9);
+
+  --text-primary: #2a1a0a;
+  --text-secondary: #5a4a3a;
+  --text-muted: #b0a090;
+  --text-accent: #3a2a1a;
+
+  --border-subtle: rgba(120, 100, 70, 0.08);
+  --border-default: rgba(120, 100, 70, 0.15);
+  --border-strong: rgba(120, 100, 70, 0.3);
+
+  --accent: #3a2a1a;
+  --accent-dark: #5a4a3a;
+  --accent-glow: rgba(60, 40, 20, 0.15);
+
+  --gradient-page: radial-gradient(ellipse at 80% 90%, #f5e6c8 0%, #ede0cc 40%, #e8d5b0 100%);
+  --gradient-btn: linear-gradient(135deg, #3a2a1a, #5a4a3a);
+  --btn-text: #f5e6c8;
+
+  --danger: #c0392b;
+  --success: #27ae60;
+}
+
+/* ─── Base Reset ──────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Source Serif 4', 'Georgia', serif;
+  background: var(--gradient-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.6s ease, color 0.4s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ─── Typography ──────────────────────────────────────────────── */
+h1, h2, h3, h4 {
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+a {
+  color: var(--text-accent);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+a:hover {
+  color: var(--accent);
+}
+
+/* ─── Form Elements ───────────────────────────────────────────── */
+input,
+textarea,
+select {
+  font-family: 'Source Serif 4', 'Georgia', serif;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.3s ease, background 0.3s ease;
+  width: 100%;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--border-strong);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+select {
+  cursor: pointer;
+  appearance: none;
+}
+
+/* ─── Buttons ─────────────────────────────────────────────────── */
+.btn {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--gradient-btn);
+  color: var(--btn-text);
+  box-shadow: 0 2px 12px var(--accent-glow);
+}
+.btn-primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+}
+.btn-secondary:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid rgba(192, 57, 43, 0.3);
+}
+.btn-danger:hover {
+  background: rgba(192, 57, 43, 0.1);
+}
+
+/* ─── Animations ──────────────────────────────────────────────── */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-enter {
+  animation: fadeSlideUp 0.5s ease-out;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+/* ─── Utility Classes ─────────────────────────────────────────── */
+.divider {
+  width: 60px;
+  height: 1px;
+  margin: 16px auto;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.pill {
+  padding: 5px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  cursor: pointer;
+  font-family: 'Source Serif 4', serif;
+  font-size: 0.75rem;
+  background: transparent;
+  color: var(--text-muted);
+  transition: all 0.3s ease;
+  letter-spacing: 0.04em;
+}
+.pill.active {
+  border-color: var(--border-strong);
+  background: rgba(212, 160, 80, 0.1);
+  color: var(--text-accent);
+}
+.pill:hover {
+  border-color: var(--border-default);
+}
